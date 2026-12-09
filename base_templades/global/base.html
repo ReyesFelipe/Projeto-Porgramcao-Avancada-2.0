@@ -1,0 +1,42 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organização de Arquivos</title>
+    <link rel="stylesheet" href="{% static "global/css/style.css" %}">
+</head>
+<body>
+    <header class="header-blue">
+        <h1 class="header-heading">
+            Organização de Arquivos
+        </h1>
+    </header>
+    <main class="content">
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="uploads" multiple>
+            <button type="submit">Enviar</button>
+        </form>
+        {% for a in arquivos %}
+            <div style="{{ a.style1 }}">
+                {% if a.type == "image" %}
+                    <img src="{{ a.file }}" style="width:{{ a.width }}px; height:{{ a.height }}px" alt="{{ a.name }}">
+                {% else %}
+                    <video style="width:{{ a.width }}px; height:{{ a.height }}px">
+                        <source src="{{ a.file }}" type="video/mp4">
+                    </video>
+                {% endif %}
+                <p style="{{ a.style2 }}">{{ a.name }}</p>
+            </div>
+        {% endfor %}
+        <div class="resetar">&nbsp;</div>
+    </main>
+</body>
+</html>
